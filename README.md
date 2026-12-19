@@ -21,13 +21,13 @@ TaskNest is a MERN stack application designed to help students organize assignme
 ## Screenshots
 
 ### Dashboard
-![TaskNest Dashboard](screenshots/dashboard.png)
+![TaskNest Dashboard](screenshots/dashboard1.jpeg)(screenshots/dashboard2.jpeg)
 
 ### Task Management
-![Task Management](screenshots/tasks.png)
+![Task Management](screenshots/tasks.jpeg)
 
 ### Add New Task
-![Add Task](screenshots/add-task.png)
+![Add Task](screenshots/add-task.jpeg)
 
 ## Tech Stack
 
