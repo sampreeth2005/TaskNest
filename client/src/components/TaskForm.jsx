@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 
 function TaskForm({ onAddTask }) {
@@ -5,22 +6,28 @@ function TaskForm({ onAddTask }) {
   const [description, setDescription] = useState('')
   const [deadline, setDeadline] = useState('')
   const [priority, setPriority] = useState('Medium')
+  const [error, setError] = useState('')
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    setError('')
 
-    onAddTask({
-      title,
-      description,
-      deadline,
-      priority,
-      status: 'Pending'
-    })
+    try {
+      await onAddTask({
+        title,
+        description,
+        deadline,
+        priority,
+        status: 'Pending'
+      })
 
-    setTitle('')
-    setDescription('')
-    setDeadline('')
-    setPriority('Medium')
+      setTitle('')
+      setDescription('')
+      setDeadline('')
+      setPriority('Medium')
+    } catch (error) {
+      setError('Failed to save task. Please try again.')
+    }
   }
 
   return (
@@ -38,6 +45,8 @@ function TaskForm({ onAddTask }) {
         <option>Medium</option>
         <option>High</option>
       </select>
+
+      {error && <p>{error}</p>}
 
       <button type="submit">Add Task</button>
     </form>

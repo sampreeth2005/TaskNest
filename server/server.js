@@ -5,7 +5,10 @@ const mongoose = require('mongoose')
 
 const app = express()
 
-app.use(cors())
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+}))
+
 app.use(express.json())
 
 const taskRoutes = require('./routes/taskRoutes')

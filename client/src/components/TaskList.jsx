@@ -1,14 +1,19 @@
+
 import TaskItem from './TaskItem'
 
-function TaskList({ tasks, onStatusChange, onDelete, onUpdate }) {
+function TaskList({ tasks, onStatusChange, onDelete, onUpdate, hasTasks }) {
   return (
     <section>
       <h2>Your Tasks</h2>
 
       {tasks.length === 0 ? (
-        <p>No tasks yet. Add your first task!</p>
+        <p>
+          {hasTasks
+            ? 'No matching tasks found.'
+            : 'No tasks yet. Add your first task!'}
+        </p>
       ) : (
-        tasks.map((task) => (
+        tasks.map(task => (
           <TaskItem
             key={task.id}
             task={task}

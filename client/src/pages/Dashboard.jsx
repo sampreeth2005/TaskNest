@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import TaskForm from '../components/TaskForm'
 import TaskList from '../components/TaskList'
@@ -12,52 +13,74 @@ function Dashboard() {
   const [tasks, setTasks] = useState([])
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
+    let ignore = false
+
     fetchTasks()
-      .then(data => setTasks(data.map(task => ({ ...task, id: task._id }))))
-      .catch(error => console.error(error))
+      .then(data => {
+        if (!ignore) {
+          setTasks(data.map(task => ({ ...task, id: task._id })))
+        }
+      })
+      .catch(() => {
+        if (!ignore) setError('Failed to load tasks.')
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false)
+      })
+
+    return () => {
+      ignore = true
+    }
   }, [])
 
   async function addTask(task) {
-    try {
-      const savedTask = await createTask(task)
-      setTasks([...tasks, { ...savedTask, id: savedTask._id }])
-    } catch (error) {
-      console.error(error)
-    }
+    const savedTask = await createTask(task)
+    setTasks(current => [
+      { ...savedTask, id: savedTask._id },
+      ...current
+    ])
   }
 
   async function updateStatus(id, status) {
     try {
       const updated = await updateTaskAPI(id, { status })
-      setTasks(tasks.map(task =>
+      setTasks(current => current.map(task =>
         task.id === id ? { ...updated, id: updated._id } : task
       ))
     } catch (error) {
-      console.error(error)
+      setError('Failed to update task status.')
     }
   }
 
   async function deleteTask(id) {
     try {
       await deleteTaskAPI(id)
-      setTasks(tasks.filter(task => task.id !== id))
+      setTasks(current => current.filter(task => task.id !== id))
     } catch (error) {
-      console.error(error)
+      setError('Failed to delete task.')
     }
   }
+
 
   async function updateTask(id, updatedData) {
     try {
       const updated = await updateTaskAPI(id, updatedData)
-      setTasks(tasks.map(task =>
+
+      setTasks(current => current.map(task =>
         task.id === id ? { ...updated, id: updated._id } : task
       ))
+
+      setError('')
     } catch (error) {
-      console.error(error)
+      setError('Failed to edit task.')
+      throw error
     }
   }
+
 
   const filteredTasks = tasks.filter(task =>
     task.title.toLowerCase().includes(search.toLowerCase()) &&
@@ -72,6 +95,8 @@ function Dashboard() {
   return (
     <div>
       <h1>TaskNest Dashboard</h1>
+
+      {error && <p role="alert">{error}</p>}
 
       <div className="stats">
         <div>Total Tasks: {total}</div>
@@ -95,12 +120,17 @@ function Dashboard() {
         <option>Completed</option>
       </select>
 
-      <TaskList
-        tasks={filteredTasks}
-        onStatusChange={updateStatus}
-        onDelete={deleteTask}
-        onUpdate={updateTask}
-      />
+      {loading ? (
+        <p>Loading tasks...</p>
+      ) : (
+        <TaskList
+          tasks={filteredTasks}
+          onStatusChange={updateStatus}
+          onDelete={deleteTask}
+          onUpdate={updateTask}
+          hasTasks={tasks.length > 0}
+        />
+      )}
     </div>
   )
 }
