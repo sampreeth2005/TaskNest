@@ -2,6 +2,12 @@
 
 TaskNest is a MERN stack application designed to help students organize assignments, manage deadlines, and track their productivity through a simple dashboard.
 
+## Live Demo
+
+- **Live Application:** https://task-nest-blue.vercel.app
+- **Backend API:** https://tasknest-api-oo2h.onrender.com
+- **GitHub Repository:** https://github.com/sampreeth2005/TaskNest
+
 ## Features
 
 - Create tasks with titles, descriptions, deadlines, and priorities.
@@ -35,8 +41,7 @@ TaskNest/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── server.js
-│   └── .env
+│   └── server.js
 └── README.md
 ```
 
@@ -136,10 +141,10 @@ Code0 recommendations were reviewed and verified before implementation. Code0 wa
 
 ## Future Improvements
 
-- User authentication and individual student accounts.
+- User authentication, individual student accounts, and persistent user profiles.
 - Task categories and advanced filtering.
 - Improved dashboard visualizations.
-- Deployment and live demo.
+- Improved mobile responsiveness and accessibility.
 
 ## Author
 
