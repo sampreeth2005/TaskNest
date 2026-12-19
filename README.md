@@ -109,9 +109,30 @@ Health check: `GET /api/health`
 
 ## Code0 Usage
 
-- **Architecture review:** Used Code0 to inspect the project structure and review the recommended component organization. Independently verified the existing application entry point and file structure.
+Code0 was used as an AI-assisted development tool during the development and review of TaskNest.
 
-*Additional development activities will be documented after they are completed and independently verified.*
+### Activity 1: Architecture Analysis
+- Reviewed the existing project structure and React entry point.
+- Recommended a component-based task management architecture.
+- Independently verified the suggested structure against the project files.
+
+### Activity 2: Backend Security Review
+- Reviewed MongoDB models, Express routes, controllers, and server configuration.
+- Identified validation, error-handling, CORS, and authentication concerns.
+- Independently tested API validation and CRUD operations.
+
+### Activity 3: Frontend-Backend Integration Review
+- Reviewed React components and API service integration.
+- Identified error-handling, loading-state, and state-management improvements.
+- Independently verified frontend and backend functionality.
+
+### Activity 4: Testing and Quality Review
+- Performed a read-only review of CRUD workflows, validation, persistence, security, and testing gaps.
+- Identified issues involving failed updates, malformed request bodies, date validation, and deployment configuration.
+- Independently verified fixes through application testing, production build, and backend syntax checks.
+
+Code0 recommendations were reviewed and verified before implementation. Code0 was used as an assistant; development decisions and testing were independently performed.
+
 
 ## Future Improvements
 
