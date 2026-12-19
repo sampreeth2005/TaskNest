@@ -18,6 +18,17 @@ TaskNest is a MERN stack application designed to help students organize assignme
 - View dashboard statistics.
 - Store tasks persistently using MongoDB.
 
+## Screenshots
+
+### Dashboard
+![TaskNest Dashboard](screenshots/dashboard.png)
+
+### Task Management
+![Task Management](screenshots/tasks.png)
+
+### Add New Task
+![Add Task](screenshots/add-task.png)
+
 ## Tech Stack
 
 - **Frontend:** React.js, Vite, CSS
@@ -49,6 +60,11 @@ TaskNest/
 │   ├── routes/
 │   ├── package.json
 │   └── server.js
+├── screenshots/
+│   ├── dashboard1.jpeg
+│   ├── dashboard2.jpeg
+│   ├── tasks.jpeg
+│   └── add-task.jpeg
 ├── .gitignore
 └── README.md
 ```
@@ -146,6 +162,12 @@ Code0 was used as an AI-assisted development tool during the development and rev
 
 Code0 recommendations were reviewed and verified before implementation. Code0 was used as an assistant; development decisions and testing were independently performed.
 
+## Known Limitations
+
+- User authentication and individual accounts are not implemented.
+- Tasks are currently shared rather than associated with individual users.
+- Automated test cases are not yet included; major workflows were manually tested.
+- Deadline validation checks the date format but does not verify every calendar date.
 
 ## Future Improvements
 
